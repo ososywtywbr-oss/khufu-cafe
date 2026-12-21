@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>نموذج تصميم لكافيه خوفو</title>
+<meta name="claude:search" content="صفحة فاخرة لكافيه خوفو للقهوة والحلويات في دمياط الجديدة بخلفية بيضاء. في أولها هرم ذهبي مدرّج ثلاثي الأبعاد يدور ويتحرك باللمس داخل لوحة كحلية، ثم أقسام المشروبات والحلويات ومعرض للصور ومعلومات الزيارة، وشريط ثابت للاتصال والواتساب والخريطة.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --paper:#f4f6f6; --ink:#0f2a3a; --muted:#5b6f79; --line:#dbe3e5;
+  --gold:#D9A441; --gold-ink:#7f5a14; --night:#0F2A3A;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Tajawal",system-ui,sans-serif;line-height:1.9;font-size:17px;padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+h1,h2,h3{font-family:"Reem Kufi","Tajawal",sans-serif;font-weight:700;margin:0;line-height:1.3}
+.wrap{max-width:780px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px;font-size:14px;color:var(--muted)}
+.top b{font-family:"Reem Kufi",sans-serif;font-size:21px;color:var(--ink)}
+.panel{position:relative;background:var(--night);color:#f3efe4;border-radius:18px;padding:12px 18px 40px;text-align:center;overflow:hidden}
+.panel::before{content:"";position:absolute;inset:8px;border:1px solid rgba(217,164,65,.45);border-radius:12px;pointer-events:none}
+.stage{width:100%;height:290px}
+.stage canvas{width:100%;height:100%;display:block;touch-action:pan-y}
+.panel h1{font-size:clamp(56px,17vw,96px);color:var(--gold);margin-top:-6px}
+.en{direction:ltr;font-family:"Reem Kufi",sans-serif;letter-spacing:.14em;font-size:15px;color:#cfdadd;margin-top:2px}
+.rule{width:64px;height:1px;background:var(--gold);margin:14px auto}
+.panel p{margin:0 auto;max-width:30ch;color:#d6e0e2;font-size:18px}
+.panel small{display:block;color:var(--gold);margin-top:6px;letter-spacing:.06em;font-size:14px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.btn{display:inline-block;padding:12px 28px;border-radius:999px;text-decoration:none;font-weight:700;font-size:16px;border:1px solid var(--gold);color:var(--gold)}
+.btn.main{background:var(--gold);color:#1a1405}
+.btn:focus-visible,.bar a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+section{padding:54px 0 0}
+.kicker{font-size:13px;color:var(--gold-ink);letter-spacing:.14em;font-weight:700;margin-bottom:2px}
+h2{font-size:34px}
+.lead{color:var(--muted);margin:4px 0 18px}
+.list{border-top:1px solid var(--ink)}
+.list div{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.list i{font-family:"Reem Kufi",sans-serif;font-style:normal;color:var(--gold-ink);font-size:19px;min-width:30px}
+.list h3{font-size:24px;flex:1}
+.list p{margin:0;color:var(--muted);font-size:15px}
+.gallery{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+.gallery div{aspect-ratio:1/1;display:flex;align-items:flex-end;padding:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;color:var(--muted);font-size:14px}
+.gallery div:first-child{grid-column:1/-1;aspect-ratio:16/8}
+.rows{border-top:1px solid var(--ink);margin-top:14px}
+.rows div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.rows b{font-weight:500;color:var(--muted)}
+.rows a{color:var(--ink);font-weight:700;text-decoration-color:var(--gold)}
+.note{margin:46px 0 0;padding:12px 16px;font-size:14px;color:var(--muted);background:var(--paper);border-radius:10px}
+footer{margin-top:28px;padding:22px 20px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:8px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+.bar a{flex:1;text-align:center;padding:11px 8px;border-radius:999px;font-weight:700;text-decoration:none;font-size:16px;color:var(--ink);border:1px solid var(--ink)}
+.bar a:first-child{background:var(--night);color:#fff}
+@media (prefers-reduced-motion:no-preference){.panel h1,.en,.panel p,.btns{animation:up .9s ease both}.en{animation-delay:.08s}.panel p{animation-delay:.16s}.btns{animation-delay:.26s}}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><b>خوفو</b><span>دمياط الجديدة</span></div>
+
+  <header class="panel">
+    <div class="stage" id="stage"></div>
+    <h1>خوفو</h1>
+    <div class="en">KHUFU CAFE &amp; DESSERT</div>
+    <div class="rule"></div>
+    <p>قهوة وحلويات في مكان هادي وأنيق، تقعد فيه في أي وقت.</p>
+    <small>مفتوح ٢٤ ساعة، كل يوم</small>
+    <div class="btns">
+      <a class="btn main" href="tel:+201015676896">احجز أو اتصل</a>
+      <a class="btn" href="https://wa.me/201015676896">واتساب</a>
+    </div>
+  </header>
+
+  <section>
+    <div class="kicker">المنيو</div>
+    <h2>أقسامنا</h2>
+    <p class="lead">الأصناف والأسعار الكاملة هتتضاف هنا.</p>
+    <div class="list">
+      <div><i>١</i><h3>مشروبات ساخنة</h3><p>قهوة وشاي</p></div>
+      <div><i>٢</i><h3>مشروبات باردة</h3><p>آيس كوفي وعصاير</p></div>
+      <div><i>٣</i><h3>حلويات</h3><p>ديزرت للقعدة</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">المعرض</div>
+    <h2>من المكان</h2>
+    <p class="lead">صور المكان والحلويات هتتحط هنا.</p>
+    <div class="gallery">
+      <div>صورة المكان أو الطبق الرئيسي</div>
+      <div>صورة حلويات</div>
+      <div>صورة مشروب</div>
+    </div>
+  </section>
+
+  <section>
+    <div class="kicker">الزيارة</div>
+    <h2>تعالى زورنا</h2>
+    <div class="rows">
+      <div><b>العنوان</b><span>المنطقة المركزية، دمياط الجديدة</span></div>
+      <div><b>المواعيد</b><span>كل يوم، ٢٤ ساعة</span></div>
+      <div><b>الهاتف</b><a href="tel:+201015676896" dir="ltr">01015676896</a></div>
+      <div><b>الخريطة</b><a href="https://maps.google.com/?cid=13053431269233508031">افتح الموقع</a></div>
+    </div>
+  </section>
+
+  <div class="note">هذا تصميم تجريبي. الصور والمنيو والأسعار الحقيقية بتتضاف بعد الاتفاق.</div>
+</div>
+<footer>خوفو كافيه آند ديزرت، دمياط الجديدة</footer>
+<nav class="bar" aria-label="تواصل سريع">
+  <a href="tel:+201015676896">اتصل</a>
+  <a href="https://wa.me/201015676896">واتساب</a>
+  <a href="https://maps.google.com/?cid=13053431269233508031">الخريطة</a>
+</nav>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+try{
+if(!window.THREE)return;
+var box=document.getElementById('stage');
+var W=box.clientWidth||320,H=box.clientHeight||290;
+var r=new THREE.WebGLRenderer({antialias:true,alpha:true});
+r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.setSize(W,H,false);
+var sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(38,W/H,.1,60);
+cam.position.set(0,1.2,8.6);cam.lookAt(0,.1,0);
+sc.add(new THREE.AmbientLight(0xffffff,.5));
+var kl=new THREE.DirectionalLight(0xffe2a8,1.2);kl.position.set(3,4,5);sc.add(kl);
+var bl=new THREE.DirectionalLight(0x4a8fb0,.8);bl.position.set(-4,1,-3);sc.add(bl);
+var g=new THREE.Group();sc.add(g);
+var n=8,w=3.4,h=.34;
+for(var i=0;i<n;i++){
+ var ww=w*(1-i/n);
+ var m=new THREE.Mesh(new THREE.BoxGeometry(ww,h,ww),new THREE.MeshStandardMaterial({color:0xD9A441,metalness:.6,roughness:.34}));
+ m.position.y=i*(h+.02)-1.3;g.add(m);
+ var e=new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry),new THREE.LineBasicMaterial({color:0xfff0c4,transparent:true,opacity:.5}));
+ e.position.copy(m.position);g.add(e);
+}
+var cap=new THREE.Mesh(new THREE.OctahedronGeometry(.16),new THREE.MeshStandardMaterial({color:0xfff0c4,emissive:0xffd27a,emissiveIntensity:.9}));
+cap.position.y=n*(h+.02)-1.18;g.add(cap);
+var ring=new THREE.Mesh(new THREE.TorusGeometry(2.7,.02,8,90),new THREE.MeshBasicMaterial({color:0xD9A441}));
+ring.rotation.x=Math.PI/2;ring.position.y=-1.5;sc.add(ring);
+var ring2=new THREE.Mesh(new THREE.TorusGeometry(3.2,.012,8,90),new THREE.MeshBasicMaterial({color:0xD9A441,transparent:true,opacity:.4}));
+ring2.rotation.x=Math.PI/2;ring2.position.y=-1.5;sc.add(ring2);
+var N=90,pos=new Float32Array(N*3);
+for(var i=0;i<N;i++){var a=Math.random()*6.283,rr=2+Math.random()*2.2;pos[i*3]=Math.cos(a)*rr;pos[i*3+1]=Math.random()*4.4-1.6;pos[i*3+2]=Math.sin(a)*rr}
+var pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+var pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0xfff0c4,size:.05,transparent:true,opacity:.8}));
+sc.add(pts);
+var drag=false,px=0,t=0;
+r.domElement.addEventListener('pointerdown',function(e){drag=true;px=e.clientX});
+addEventListener('pointerup',function(){drag=false});
+addEventListener('pointermove',function(e){if(drag){g.rotation.y+=(e.clientX-px)*.012;px=e.clientX}});
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+g.rotation.x=.08;
+function f(){
+ t+=.02;
+ if(!rm){
+  if(!drag)g.rotation.y+=.007;
+  cap.rotation.y+=.03;cap.position.y=n*(h+.02)-1.18+Math.sin(t*2)*.05;
+  pts.rotation.y-=.0012;
+ }
+ r.render(sc,cam);
+ if(!rm)requestAnimationFrame(f);
+}
+r.domElement.setAttribute('aria-hidden','true');box.appendChild(r.domElement);f();
+}catch(e){}
+})();
+</script>
+</body>
+</html>
